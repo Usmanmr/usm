@@ -1,0 +1,10 @@
+# usm.xumax.site serves this repository's files as they are, but the site only works
+# once it has been built. CI builds it into /site on every push to main (see
+# .github/workflows/deploy.yml), and this sends every request there.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} !^/site/
+  RewriteRule ^(.*)$ site/$1 [L]
+</IfModule>
+
+AddType model/gltf-binary .glb

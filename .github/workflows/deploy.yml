@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Build and deploy
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write      # to commit the built site back for the cPanel host
   pages: write
   id-token: write
 
@@ -28,6 +28,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+      # usm.xumax.site pulls this repository straight into its web root and cannot run a
+      # build, so keep a built copy in /site. The root .htaccess routes requests to it.
+      - name: Commit the built site to /site
+        run: |
+          rm -rf site && cp -r dist site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site
+          git diff --cached --quiet || (git commit -m "Build site into /site [skip ci]" && git push)
 
   deploy:
     needs: build
