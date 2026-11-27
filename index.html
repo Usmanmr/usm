@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usman Munir — CTO, AI Automation & IT Project Management</title>
+  <meta name="description" content="Usman Munir is a CTO and AI automation engineer who moves organisations from paper, WhatsApp and legacy apps to custom AI-built systems. Designer and developer, 15+ years." />
+  <meta name="theme-color" content="#07090c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230b0d10'/><path d='M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z' fill='%23f3ede2'/><circle cx='50' cy='50' r='48' fill='none' stroke='%238d93a1' stroke-width='3'/><circle cx='50' cy='26' r='8' fill='%23f3ede2'/><circle cx='50' cy='74' r='8' fill='%230b0d10'/></svg>" />
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="backdrop" aria-hidden="true"></div>
+
+  <div class="loader" id="loader">
+    <div class="loader__halves"><span>designer</span><span>&lt;coder&gt;</span></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+
+  <header class="nav" id="nav">
+    <nav class="nav__links nav__links--left" aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#transform">approach</a>
+      <a href="#work">work</a>
+    </nav>
+    <span class="nav__gap" aria-hidden="true"></span>
+    <nav class="nav__links nav__links--right" aria-label="More sections">
+      <a href="#experience">experience</a>
+      <a href="#stack">stack</a>
+    </nav>
+  </header>
+  <a class="yy" id="yy" href="#top" aria-label="Usman Munir, home">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#0b0d10"/>
+      <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2 Z" fill="#f3ede2"/>
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#8d93a1" stroke-width="2"/>
+      <g fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M44.5 20.5 V27 A5.5 5.5 0 0 0 55.5 27 V20.5" stroke="#f3ede2"/>
+        <path d="M43.5 80 V68.5 L50 76 L56.5 68.5 V80" stroke="#0b0d10"/>
+      </g>
+    </svg>
+  </a>
+
+  <main id="top">
+    <!-- ───────── hero ───────── -->
+    <section class="hero" id="hero">
+      <p class="hero__name" aria-label="Usman Munir"><span class="hero__first">usman</span><span class="hero__last">munir</span></p>
+      <div class="hero__side hero__side--designer" data-side="designer">
+        <div class="hero__head">
+        <p class="eyebrow">01 · the creative half</p>
+        <h1 class="hero__word hero__word--designer" aria-label="designer">
+          <svg class="paintword" id="paintword" viewBox="0 0 420 96" data-words="designer,animator,artist" aria-hidden="true">
+            <defs>
+              <filter id="bristle" x="-10%" y="-30%" width="120%" height="160%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.011 0.19" numOctaves="2" seed="7" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <mask id="paintIn" maskUnits="userSpaceOnUse" x="-40" y="-40" width="500" height="212">
+                <path class="pw-in" d="M-12 30 L432 22 L-12 66 L432 60 L-12 104 L432 98" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" filter="url(#bristle)"/>
+              </mask>
+              <mask id="paintOut" maskUnits="userSpaceOnUse" x="-40" y="-40" width="500" height="212">
+                <rect x="-40" y="-40" width="500" height="212" fill="#fff"/>
+                <path class="pw-out" d="M-80 40 L500 30 L-80 96 L500 92" fill="none" stroke="#000" stroke-width="96" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" filter="url(#bristle)"/>
+              </mask>
+            </defs>
+            <g mask="url(#paintOut)">
+              <path class="pw-swash" d="M4 104 C 96 82, 190 126, 414 92" fill="none" stroke="#ff5a3c" stroke-width="30" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" filter="url(#bristle)" opacity="0.92"/>
+              <g mask="url(#paintIn)"><text class="pw-text" x="2" y="96">designer</text></g>
+            </g>
+          </svg>
+        </h1>
+        </div>
+        <p class="hero__desc">Master of Multimedia Arts. Fifteen years of brand, UI, motion and 3D, so the software I ship is usable on day one.</p>
+      </div>
+      <div class="hero__side hero__side--coder" data-side="coder">
+        <div class="hero__head">
+        <p class="eyebrow">02 · the logical half</p>
+        <h1 class="hero__word hero__word--coder" aria-label="coder"><span class="br">&lt;</span><span class="type" data-words="coder,builder,solver">coder</span><i class="caret caret--block"></i><span class="br">&gt;</span></h1>
+        </div>
+        <p class="hero__desc">Trained developer. TypeScript, React, Next.js, Node, Python and PostgreSQL, planned, built and deployed end to end.</p>
+      </div>
+      <div class="hero__foot hero__foot--right">
+        <p class="hero__pitch">Both halves, one job: turning legacy workflows into AI-built systems.</p>
+        <a class="hero__scroll" href="#about"><i></i>scroll</a>
+      </div>
+      <p class="hero__hint">he follows your cursor · click him · hover a side</p>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
+
+    <!-- ───────── about ───────── -->
+    <section class="section about" id="about">
+      <div class="about__grid">
+        <div class="about__copy">
+          <p class="eyebrow">About</p>
+          <h2 class="punch" id="punch" aria-label="Because I come from design, what I build is easy to use from the first login. Because I come from code, it is in production, not in a slide deck.">
+            <span class="punch__line punch__line--design" aria-hidden="true">Because I come from <em class="punch__key punch__key--design">design<svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M3 15 C 40 3, 92 23, 197 8" pathLength="1"/></svg></em>, what I build is easy to use from the first login.</span>
+            <span class="punch__line punch__line--code" aria-hidden="true">Because I come from <em class="punch__key punch__key--code">code</em>, it is <b class="punch__live">in production</b>, not in a <s class="punch__strike">slide deck</s>.<i class="punch__caret"></i></span>
+          </h2>
+          <p data-reveal>I learned the trade on Photoshop, After Effects, PHP and WordPress, and spent twelve years building websites and platforms for clients such as Etihad, Emirates, Motorola and Accenture. Since 2023 I work AI-first: I plan, code, test and deploy production software myself, at CTO level.</p>
+          <p data-reveal>I move organisations from paper, WhatsApp and ageing apps to custom systems built with AI: faster, smarter, and shaped around how they actually work.</p>
+          <p class="avail" data-reveal><i></i>Available now · remote, hybrid and executive roles</p>
+        </div>
+        <div class="skillviz" data-reveal>
+          <div class="skillviz__stage" id="skillStage" role="img" aria-label="Animated particle galaxy: four skill areas orbit a core, each shown as a mark made of flowing particles: design and motion, engineering, AI automation and leadership"></div>
+          <ul class="skillviz__legend" id="skillLegend"></ul>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- ───────── approach: chaos → system ───────── -->
+    <section class="transform" id="transform">
+      <div class="transform__sticky">
+        <div class="transform__stage" id="transformStage"></div>
+        <div class="transform__ui">
+          <div class="transform__top">
+            <p class="eyebrow">Approach · my core strength</p>
+            <h2 class="display display--md">From legacy chaos to <em>one intelligent system</em></h2>
+          </div>
+          <ul class="transform__list transform__list--before" id="beforeList"></ul>
+          <ul class="transform__list transform__list--after" id="afterList"></ul>
+          <div class="transform__steps" id="steps"></div>
+          <div class="transform__meter"><span>before</span><div><i id="meter"></i></div><span>after</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── roles ───────── -->
+    <section class="section" id="roles">
+      <div class="section__head">
+        <p class="eyebrow">What I do</p>
+        <h2 class="display display--md" data-reveal>Four disciplines, <em>one accountable person</em></h2>
+      </div>
+      <div class="roles" id="rolesGrid"></div>
+    </section>
+
+    <!-- ───────── work ───────── -->
+    <section class="section" id="work">
+      <div class="section__head">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="display display--md" data-reveal>Software I designed, built <em>and deployed</em></h2>
+      </div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- ───────── experience ───────── -->
+    <section class="section" id="experience">
+      <div class="section__head">
+        <div class="icon3d icon3d--head" data-model="chart"></div>
+        <p class="eyebrow">Experience</p>
+        <h2 class="display display--md" data-reveal>From broadcast graphics <em>to the CTO’s chair</em></h2>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- ───────── clients ───────── -->
+    <section class="section section--flush" id="clients">
+      <div class="section__head section__head--pad">
+        <div class="icon3d icon3d--head" data-model="globe"></div>
+        <p class="eyebrow">Clients & launches</p>
+        <h2 class="display display--md" data-reveal>Trusted by teams <em>on four continents</em></h2>
+      </div>
+      <div class="marquee" aria-label="Clients"><div class="marquee__track" id="clientsTrack"></div></div>
+      <div class="launches" id="launches"></div>
+    </section>
+
+    <!-- ───────── stack ───────── -->
+    <section class="section" id="stack">
+      <div class="section__head">
+        <div class="icon3d icon3d--head" data-model="code"></div>
+        <p class="eyebrow">Stack</p>
+        <h2 class="display display--md" data-reveal>Tools I reach for, <em>old and new</em></h2>
+      </div>
+      <div class="stack" id="stackGrid"></div>
+    </section>
+
+    <!-- ───────── education ───────── -->
+    <section class="section" id="education">
+      <div class="section__head">
+        <div class="icon3d icon3d--head" data-model="book"></div>
+        <p class="eyebrow">Education & teaching</p>
+        <h2 class="display display--md" data-reveal>Studied the arts, <em>taught the software</em></h2>
+      </div>
+      <div class="edu">
+        <div><h3 class="edu__title">Education</h3><ul class="edu__list" id="eduList"></ul></div>
+        <div><h3 class="edu__title">Teaching</h3><ul class="edu__list" id="teachList"></ul></div>
+      </div>
+    </section>
+
+    <!-- ───────── contact ───────── -->
+    <section class="section contact" id="contact">
+      <div class="icon3d contact__icon" data-model="plane" data-hover></div>
+      <p class="eyebrow">Contact</p>
+      <h2 class="display display--xl" data-reveal>Have a workflow that still runs on paper? <em>Let’s rebuild it.</em></h2>
+      <div class="contact__actions" data-reveal>
+        <a class="btn btn--primary" data-magnetic id="mailBtn" href="#">Email me</a>
+        <a class="btn" data-magnetic id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" data-magnetic id="siteBtn" href="#" target="_blank" rel="noopener">xuMax.site</a>
+      </div>
+      <dl class="contact__meta" id="contactMeta"></dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Usman Munir</span>
+    <span>Designed, coded and animated by both halves.</span>
+    <a href="#top">back to top ↑</a>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
