@@ -12,6 +12,7 @@ import Lenis from 'lenis';
 import { Stage } from './gl/stage.js';
 import { HeroView } from './gl/hero.js';
 import { IconView, loadModel } from './gl/icons.js';
+import { DuoIconView } from './gl/duoIcon.js';
 import { TransformView, BackdropView } from './gl/transform.js';
 import { SkillOrbitView, SKILL_GLYPHS } from './gl/skills.js';
 import * as data from './data.js';
@@ -318,7 +319,7 @@ async function boot() {
       t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; return t;
     };
     const iconEls = $$('.icon3d');
-    const names = [...new Set(iconEls.map((e) => e.dataset.model))];
+    const names = [...new Set(iconEls.filter((e) => 'particles' in e.dataset).map((e) => e.dataset.model))];   // only the avatar scenes are 3D models now
     const [photo, mask, landmarks, birdGltf] = await Promise.all([
       track(tex('img/portrait.jpg')), track(tex('img/mask.png')),
       track(fetch(`${BASE}img/landmarks.json`).then((r) => r.json())), track(loadModel('bird')),
@@ -330,7 +331,9 @@ async function boot() {
     hero = stage.add(new HeroView($('#hero'), { photo, mask, maskImage: mask.image, landmarks, birdGltf }));
     transformView = stage.add(new TransformView($('#transformStage'), stage.env));
     skillView = stage.add(new SkillOrbitView($('#skillStage'), data.skillRings));
-    for (const el of iconEls) stage.add(new IconView(el, await loadModel(el.dataset.model), stage.env));
+    for (const el of iconEls) {
+      stage.add('particles' in el.dataset ? new IconView(el, await loadModel(el.dataset.model), stage.env) : new DuoIconView(el, el.dataset.model));
+    }
 
     lenis.on('scroll', ({ scroll, velocity }) => { stage.scroll.y = scroll; stage.scroll.v = velocity * 60; });
     stage.beforeFrame = (now) => { lenis.raf(now); stage.scroll.v *= 0.9; for (const h of hooks) h(); };

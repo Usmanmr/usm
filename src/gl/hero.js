@@ -234,8 +234,9 @@ export class HeroView {
       this.birds.push({
         holder, mixer, uniforms, trail, hist: Array.from({ length: N }, () => new THREE.Vector3()), primed: false,
         phase: Math.random() * Math.PI * 2, speed: rand(0.16, 0.3) * (i % 2 ? 1 : -1),
-        cx: rand(-0.36, -0.2), cy: rand(0.12, 0.34), ax: rand(0.1, 0.2), ay: rand(0.04, 0.1), z: rand(-500, 120),
-        size: rand(0.036, 0.062), flap: rand(1.1, 1.7), wander: i === 0 ? 0.3 : 0,
+        // each bird has its own home anywhere across the hero and a slow drift that carries it over the seam
+        cx: rand(-0.36, 0.36), cy: rand(0.1, 0.36), ax: rand(0.1, 0.22), ay: rand(0.04, 0.1), z: rand(-500, 120),
+        size: rand(0.036, 0.062), flap: rand(1.1, 1.7), wander: rand(0.14, 0.34), drift: rand(0.19, 0.43),
       });
     }
   }
@@ -427,9 +428,9 @@ export class HeroView {
     for (const b of this.birds) {
       b.mixer.update(dt * b.flap);
       const a = t * b.speed + b.phase;
-      const x = (b.cx + Math.cos(a) * b.ax + Math.sin(a * 0.31) * b.wander) * W;
+      const x = THREE.MathUtils.clamp(b.cx + Math.cos(a) * b.ax + Math.sin(a * b.drift) * b.wander, -0.47, 0.47) * W;
       const y = (b.cy + Math.sin(a * 2) * b.ay) * H + Math.sin(a * 5) * 6;
-      const dx = (-Math.sin(a) * b.ax + Math.cos(a * 0.31) * 0.31 * b.wander) * W * b.speed, dy = Math.cos(a * 2) * 2 * b.ay * H * b.speed;
+      const dx = (-Math.sin(a) * b.ax + Math.cos(a * b.drift) * b.drift * b.wander) * W * b.speed, dy = Math.cos(a * 2) * 2 * b.ay * H * b.speed;
       b.holder.position.set(x, y, b.z);
       tmp.set(x + dx, y + dy * 0.6, b.z + Math.cos(a) * 30); b.holder.lookAt(tmp);
       b.holder.rotateZ(Math.sin(a) * 0.35 * Math.sign(b.speed));
