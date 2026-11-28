@@ -61,7 +61,7 @@ export class Stage {
   frame() {
     const now = performance.now();
     const dt = Math.min((now - this.last) / 1000, 0.05); this.last = now;
-    this.beforeFrame?.(now);
+    try { this.beforeFrame?.(now); } catch (err) { console.error(err); }
     this.time += dt;
     const r = this.renderer;
     this.pointer.speed *= 0.92;
@@ -73,9 +73,10 @@ export class Stage {
       const margin = view.margin ?? 80;
       const visible = rect.bottom > -margin && rect.top < this.height + margin && rect.width > 0 && rect.height > 0;
       if (visible !== view.visible) { view.visible = visible; view.onVisible?.(visible); }
-      if (!visible) continue;
-      view.update(dt, this.time, rect);
-      view.render(r, rect);
+      if (!visible || view.broken) continue;
+      // one view failing must not stop the frame loop for everything else on the page
+      try { view.update(dt, this.time, rect); view.render(r, rect); }
+      catch (err) { view.broken = true; console.error('3D view disabled after an error:', err); }
     }
   }
 

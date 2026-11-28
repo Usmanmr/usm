@@ -298,7 +298,9 @@ function setupTransform(view, hooks) {
 // ───────────────────────── boot ─────────────────────────
 async function boot() {
   renderContent();
-  const lenis = new Lenis({ lerp: reduced ? 1 : 0.11, smoothWheel: !reduced });
+  // Lenis runs on its own animation frame, so scrolling keeps working whatever the 3D layer is doing.
+  // (It is created before the renderer starts, so each frame it still updates the scroll first.)
+  const lenis = new Lenis({ autoRaf: true, lerp: reduced ? 1 : 0.11, smoothWheel: !reduced });
   const hooks = [];
   const bar = $('#loaderBar'); let loaded = 0, total = 1;
   const track = (p) => { total++; return p.then((v) => { loaded++; bar.style.width = `${(loaded / total) * 100}%`; return v; }); };
@@ -336,11 +338,11 @@ async function boot() {
     }
 
     lenis.on('scroll', ({ scroll, velocity }) => { stage.scroll.y = scroll; stage.scroll.v = velocity * 60; });
-    stage.beforeFrame = (now) => { lenis.raf(now); stage.scroll.v *= 0.9; for (const h of hooks) h(); };
+    stage.beforeFrame = () => { stage.scroll.v *= 0.9; for (const h of hooks) h(); };
     stage.start();
     setupCursor(stage, hooks);
   } else {
-    const raf = (now) => { lenis.raf(now); for (const h of hooks) h(); requestAnimationFrame(raf); };
+    const raf = () => { for (const h of hooks) h(); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
 
