@@ -40,41 +40,52 @@ export const steps = [
 export const before = ['Paper registers', 'WhatsApp groups', 'Excel sheets', 'Phone-call complaints', 'Month-end surprises'];
 export const after = ['One live system', 'Role-based dashboards', 'Automatic routing & escalation', 'WhatsApp / SMS alerts', 'Daily reports, generated'];
 
+// The Max apps. `code` is shown as the card title in the house style (mWm, mCm, …).
 export const projects = [
   {
-    model: 'hospital', accent: 'vermilion', status: 'Live in production', name: 'HIMS', full: 'Hospital Information Management System',
-    body: 'A full hospital operations system I built and deployed myself. It runs daily clinical and admin work: OPD, IPD and wards, operation theatre, stores and pharmacy, with live bed-occupancy dashboards.',
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'WhatsApp / SMS'],
+    code: 'MWM', model: 'wrench', accent: 'saffron', status: 'Live', full: 'MaxWorkManager',
+    body: 'Staff report maintenance problems by scanning a QR code, technicians fix them, and each job is closed with a photo as proof.',
+    tags: ['QR reporting', 'Technician jobs', 'Photo proof'], link: 'mwm.xumax.site',
   },
   {
-    model: 'cap', accent: 'cobalt', status: 'Multi-campus ERP', name: 'Campus Management', full: 'MCM / MiM for ABWA colleges & university',
-    body: 'One system for the medical, nursing and paramedical colleges and the university. Each campus keeps its data separate while management sees everything, including 75% attendance alerts for PM&DC and HEC.',
-    stack: ['React', 'Node.js', 'Firebase', 'Gemini API'],
+    code: 'MCM', model: 'cap', accent: 'cobalt', status: 'In development', full: 'MaxCampusManager',
+    body: 'Campus management for colleges and universities: student records and attendance.',
+    tags: ['Student records', 'Attendance', 'Colleges & universities'],
   },
   {
-    model: 'wrench', accent: 'saffron', status: 'Live in production', name: 'MaxWorkManager', full: 'Work orders, used at ABWA as FacilityDesk',
-    body: 'Replaces WhatsApp and phone-call complaints. Staff report a problem by area and each job goes straight to the Civil, Electrical or IT head, with escalation and tracking until it is closed.',
-    stack: ['React', 'Node.js', 'PostgreSQL', 'n8n'],
+    code: 'MHM', model: 'hospital', accent: 'vermilion', status: 'In development', full: 'MaxHospitalManager',
+    body: 'Hospital management app, built around how hospital teams already work.',
+    tags: ['Hospital teams', 'Built around the workflow'],
   },
   {
-    model: 'pin', accent: 'mint', status: 'Android · investor stage', name: 'MaxPerts', full: 'Verified trades marketplace for Pakistan',
-    body: 'An Uber-style app linking households with verified plumbers and electricians: nearby matching, open price negotiation, live GPS with SOS, and CNIC-scan verification. Workers pay 0% commission.',
-    stack: ['React', 'Firebase', 'Live GPS', 'On-device OCR'],
+    code: 'MVM', model: 'vehicle', accent: 'teal', status: 'Built', full: 'MaxVehicleManager',
+    body: 'Company vehicles and staff pick-up and drop-off, logging where and when each person is picked up and dropped off. Can plug into mHm or mCm.',
+    tags: ['Fleet', 'Pick-up & drop-off log', 'Plugs into mHm / mCm'],
   },
   {
-    model: 'vinyl', accent: 'magenta', status: 'Personal product', name: 'MaxYoutify', full: 'Spotify playlists as YouTube video sets',
-    body: 'Reads a Spotify playlist or a local music folder and finds the right video for every track, then plays both sources in one player with seven designs, from turntable to hologram.',
-    stack: ['React', 'Tailwind', 'Spotify API', 'YouTube Data API'],
+    code: 'MYT', model: 'vinyl', accent: 'magenta', status: 'App', full: 'MaxYoutify',
+    body: 'Gives a Spotify playlist a new look: nine styles from a vinyl turntable to a hologram, with matching YouTube videos. Installs like an app.',
+    tags: ['Spotify playlists', 'Nine player styles', 'YouTube videos'],
   },
   {
-    model: 'tree', accent: 'teal', status: 'xuMax product', name: 'MaxFamilyTree', full: 'An interactive family tree',
-    body: 'A visual family tree for mapping generations and the relationships between them, so a whole family can see where everyone fits.',
-    stack: ['Interactive tree', 'Generations', 'Relationships'],
+    code: 'MXP', model: 'pin', accent: 'mint', status: 'Coming to Android', full: 'MaxPerts',
+    body: 'Hire nearby plumbers, electricians and AC technicians, Uber-style. Always free for the workers.',
+    tags: ['Nearby trades', 'Uber-style hiring', 'Free for workers'],
   },
   {
-    model: 'access', accent: 'cobalt', status: 'Launched · USA', name: 'Connectivo', full: 'AI web accessibility platform for DNA-Micro',
-    body: 'Took DNA-Micro’s new startup from first concept to market: brand, website, product screens and explainer videos, with WCAG accessibility rules built in from the start.',
-    stack: ['AI design workflow', 'WCAG', 'Google VEO 3', 'Brand'],
+    code: 'MFT', model: 'tree', accent: 'saffron', status: 'In development', full: 'MaxFamilyTree',
+    body: 'Sort and view your whole family tree on your phone or computer.',
+    tags: ['Family tree', 'Phone & computer'],
+  },
+  {
+    code: 'MOM', model: 'order', accent: 'vermilion', status: 'Built', full: 'MaxOrderManager',
+    body: 'Order tracking, delivery management and online payment for small businesses that sell on social media and WhatsApp groups.',
+    tags: ['Order tracking', 'Delivery', 'Online payment'],
+  },
+  {
+    code: 'MAM', model: 'calendar', accent: 'teal', status: '', full: 'MaxAppointmentManager',
+    body: 'Appointment scheduling for doctors to keep track of their day and their patients.',
+    tags: ['Appointments', 'Doctors', 'Patients'],
   },
 ];
 

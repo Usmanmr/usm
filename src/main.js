@@ -63,12 +63,21 @@ function renderContent() {
       </div>
     </article>`).join('');
 
+  // MWM → mWm: the house style for the Max apps, with the middle letter picked out in the card's colour
+  const appCode = (c) => `${c[0].toLowerCase()}<b>${c[1].toUpperCase()}</b>${c[2].toLowerCase()}`;
   $('#projects').innerHTML = data.projects.map((p, i) => html`
-    <article class="card project" data-accent="${p.accent}" data-hover data-tilt data-reveal style="--d:${(i % 2) * 0.1}s">
-      <div><span class="project__status">${p.status}</span><h3>${p.name}</h3><p class="project__full">${p.full}</p></div>
+    <article class="card project" data-accent="${p.accent}" data-hover data-tilt data-reveal style="--d:${((i + 1) % 2) * 0.1}s">
+      <div>
+        ${p.status ? `<span class="project__status">${p.status}</span>` : ''}
+        <h3 aria-label="${p.code}, ${p.full}">${appCode(p.code)}</h3>
+        <p class="project__full">${p.full}</p>
+      </div>
       <div class="icon3d" data-model="${p.model}"></div>
-      <p class="project__body">${p.body}</p>
-      <div class="chips">${p.stack.map((s) => `<span class="chip">${s}</span>`).join('')}</div>
+      <p class="project__body">${p.body.replace(/\bm([A-Z])([a-z])\b/g, '<span class="mname">m$1$2</span>')}</p>
+      <div class="chips">
+        ${p.tags.map((t) => `<span class="chip">${t}</span>`).join('')}
+        ${p.link ? `<a class="chip chip--link" href="https://${p.link}" target="_blank" rel="noopener">${p.link} ↗</a>` : ''}
+      </div>
     </article>`).join('');
 
   $('#timeline').innerHTML = data.experience.map((j) => html`

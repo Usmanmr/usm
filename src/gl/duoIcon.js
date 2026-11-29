@@ -64,6 +64,21 @@ const GLYPHS = {
     d.lineWidth = 3.6; d.stroke(P('M50 26 L50 84')); d.lineWidth = 2.6;
     for (const y of [36, 48, 60]) { d.stroke(P(`M15 ${y} C25 ${y - 4} 35 ${y - 3} 43 ${y + 2}`)); d.stroke(P(`M85 ${y} C75 ${y - 4} 65 ${y - 3} 57 ${y + 2}`)); }
   },
+  vehicle(f, d) {
+    f.fill(P('M7 63 L7 47 Q7 40 14 40 L24 40 L33 24 Q35 20 40 20 L66 20 Q71 20 73 24 L82 40 L88 42 Q93 43 93 49 L93 63 Q93 67 89 67 L11 67 Q7 67 7 63 Z'));
+    for (const x of [28, 72]) { f.beginPath(); f.arc(x, 69, 11.5, 0, TAU); f.fill(); d.beginPath(); d.arc(x, 69, 4.2, 0, TAU); d.fill(); }
+    d.fill(P('M30 40 L38 27 L50 27 L50 40 Z')); d.fill(P('M55 27 L66 27 L74 40 L55 40 Z'));
+    d.lineWidth = 3; d.stroke(P('M10 52 L90 52'));
+  },
+  order(f, d) {
+    f.fill(P('M50 9 L90 29 L90 71 L50 92 L10 71 L10 29 Z'));
+    d.lineWidth = 3.8; d.stroke(P('M11 30 L50 49 L89 30')); d.stroke(P('M50 49 L50 91')); d.stroke(P('M30 19 L70 39 L70 53'));
+  },
+  calendar(f, d) {
+    f.beginPath(); f.roundRect(11, 18, 78, 72, 10); f.fill();
+    f.lineWidth = 7; f.stroke(P('M31 9 L31 27')); f.stroke(P('M69 9 L69 27'));
+    d.lineWidth = 3.8; d.stroke(P('M12 39 L88 39')); d.lineWidth = 6.5; d.stroke(P('M33 63 L45 75 L68 51'));
+  },
   plane(f, d) {
     f.fill(P('M5 46 L95 7 L64 93 L46 60 Z')); f.fill(P('M46 60 L47 82 L59 68 Z'));
     d.lineWidth = 3.6; d.stroke(P('M93 9 L46 60'));

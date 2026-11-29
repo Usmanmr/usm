@@ -241,6 +241,10 @@ main, .footer, .ticker { position: relative; z-index: 1; }
 .project__status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .project__status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .project h3 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 3vw, 46px); line-height: 1; letter-spacing: -0.045em; margin-top: 14px; }
+.project h3 b { font-weight: inherit; color: var(--accent); }
+.mname { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; color: var(--paper); white-space: nowrap; }
+.chip--link { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.chip--link:hover { background: var(--accent); color: var(--night); }
 .project__full { font-family: var(--serif); font-style: italic; font-size: 20px; color: #c9c6bd; margin-top: 6px; }
 .project__body { grid-column: 1 / -1; color: #c2beb4; font-size: 15.5px; max-width: 60ch; }
 .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-self: end; }
