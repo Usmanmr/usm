@@ -87,7 +87,15 @@ function renderContent() {
       <p class="job__body">${j.body}</p>
     </li>`).join('');
 
-  $('#clientsTrack').innerHTML = [...data.clients, ...data.clients].map((c) => `<span>${c}</span>`).join('');
+  const initials = (n) => n.split(/[\s·-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  $('#clientsGrid').innerHTML = data.clients.map((c, i) => html`
+    <li class="client" data-reveal style="--d:${(i % 7) * 0.05}s">
+      <div class="client__plate client__plate--${c.plate}" data-tilt>
+        ${c.logo ? `<img src="${BASE}logos/${c.logo}" alt="${c.name} logo" loading="lazy" />` : `<span class="client__mono" aria-hidden="true">${initials(c.name)}</span>`}
+      </div>
+      <p class="client__name">${c.name}</p>
+      <p class="client__country">${c.country}</p>
+    </li>`).join('');
   $('#launches').innerHTML = data.launches.map((l) => html`
     <div class="launch" data-reveal><h3>${l.name}</h3><span class="launch__place">${l.place}</span><p>${l.body}</p><span class="launch__result">${l.result}</span></div>`).join('');
 

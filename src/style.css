@@ -272,6 +272,19 @@ main, .footer, .ticker { position: relative; z-index: 1; }
 .marquee__track span { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 112px); letter-spacing: -0.05em; line-height: 1.1; padding: 0 0.32em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(243, 237, 226, 0.4); transition: color 0.4s, -webkit-text-stroke-color 0.4s; }
 .marquee__track span:hover { color: var(--paper); -webkit-text-stroke-color: var(--paper); }
 .marquee:hover .marquee__track { animation-play-state: paused; }
+.clients { max-width: 1500px; margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 30px 18px; }
+.client { display: grid; gap: 4px; justify-items: center; text-align: center; }
+.client__plate { width: 100%; height: 104px; margin-bottom: 10px; display: grid; place-items: center; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line);
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out, box-shadow 0.4s; }
+.client__plate--paper { background: var(--paper); }
+.client__plate--night { background: #0d1014; }
+.client:hover .client__plate { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(77, 255, 154, 0.5); }
+.client__plate img { max-width: 100%; max-height: 62px; width: auto; height: auto; object-fit: contain; }
+.client__mono { font-family: var(--designer); font-style: italic; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: var(--ink); }
+.client__name { font-family: var(--display); font-weight: 600; font-size: 14.5px; line-height: 1.25; letter-spacing: -0.01em; color: var(--paper); }
+.client__country { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 1180px) { .clients { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); } .client__plate { height: 92px; } }
 .launches { max-width: 1500px; margin: clamp(30px, 5vw, 70px) auto 0; padding: 0 var(--pad); }
 .launch { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 1.7fr) 190px; gap: 10px 28px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line); }
 .launch:last-child { border-bottom: 1px solid var(--line); }

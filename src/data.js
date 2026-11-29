@@ -104,13 +104,31 @@ export const experience = [
   { years: '2011 — 2012', role: 'Digital & Campaign Lead', org: 'Purple Arts & Communication', place: 'Lahore, Pakistan', body: 'Managed digital and print campaigns with account managers and the production team.' },
 ];
 
-export const clients = ['Etihad Airways', 'Emirates Airlines', 'Motorola', 'Accenture', 'Qatar Financial Centre', 'The New York Times', 'Netwrix', 'DAEWOO Express', 'OVAL', 'American Drone Association', 'Star Corporation', 'DNA-Micro', 'Reminder Media'];
+// Clients. `logo` is a file in public/logos; `plate` is the tile colour the mark was drawn for
+// ('paper' for dark or coloured marks, 'night' for white ones). No logo → initials are shown instead.
+export const clients = [
+  { name: 'Etihad Airways', country: 'UAE', logo: 'etihad.svg', plate: 'paper' },
+  { name: 'Emirates Airlines', country: 'UAE', logo: 'emirates.svg', plate: 'paper' },
+  { name: 'Motorola', country: 'USA', logo: 'motorola.svg', plate: 'paper' },
+  { name: 'Accenture', country: 'UAE', logo: 'accenture.svg', plate: 'paper' },
+  { name: 'Qatar Financial Centre', country: 'Qatar', logo: 'qfc2.svg', plate: 'paper' },
+  { name: 'The New York Times', country: 'USA', logo: 'nyt.svg', plate: 'paper' },
+  { name: 'Netwrix', country: 'USA', logo: 'netwrix.png', plate: 'paper' },
+  { name: 'DAEWOO Express', country: 'Pakistan', logo: 'daewoo.png', plate: 'paper' },
+  { name: 'OVAL', country: 'USA', logo: 'oval.png', plate: 'night' },      // white mark
+  { name: 'American Drone Association', country: 'USA', logo: 'ada.png', plate: 'paper' },
+  { name: 'E-Pro Bot', country: 'Canada', logo: 'eprobot.png', plate: 'paper' },
+  { name: 'DNA-Micro · Connectivo', country: 'USA', logo: 'connectivo.png', plate: 'paper' },
+  { name: 'Reminder Media', country: 'USA', logo: 'reminder.svg', plate: 'paper' },
+  { name: 'Star Corporation', country: 'UAE', logo: null, plate: 'paper' },
+];
 
 export const launches = [
   { name: 'OVAL Smart Doorbell', place: 'Irvine, USA', body: 'Ran the product launch, visuals and Kickstarter campaign.', result: '$100K raised' },
   { name: 'Netwrix GroupID', place: 'Enterprise software', body: 'Redesigned the identity-management interface and built the interactive demo.', result: '−30% support tickets' },
   { name: 'Accenture F&B portfolio', place: 'UAE', body: 'Websites, app designs and launch material for ten restaurant and lounge brands.', result: '10 brands' },
   { name: 'American Drone Association', place: 'USA', body: 'Complete online presence, a member portal and automated social campaigns.', result: 'Site + portal' },
+  { name: 'E-Pro Bot', place: 'Canada', body: '3D product models, launch material and outreach campaigns for a robotics company.', result: '3D + launch' },
   { name: 'Star Corporation', place: 'UAE', body: 'Brand and UX guidelines for the parent company and its three brands.', result: '4 brand systems' },
 ];
 
