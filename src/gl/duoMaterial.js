@@ -25,7 +25,7 @@ export const DUO_FRAG = /* glsl */ `
     if (gl_FragCoord.x < uCenterX) {
       float fib = vnoise(vec2(fc.x * .1 + N.y * 3., fc.y * 1.2 + N.x * 2.));
       float flow = vnoise(fc * .035 + vec2(uTime * .12, uSeed)) + .5 * vnoise(fc * .08 - uTime * .08);
-      vec3 pig = mix(uColor, swatch(floor(mod(flow * 4. + uSeed, 6.))), smoothstep(.55, .75, fract(flow * 2.)) * uPatch) * (.86 + .28 * fib);
+      vec3 pig = mix(uColor, swatch(floor(mod(flow * 4. + uSeed, 6.))), smoothstep(.55, .75, fract(flow * 2.)) * uPatch * smoothstep(.04, .3, lum)) * (.86 + .28 * fib);   // black hair and frames stay black
       float band = diff + (fib - .5) * .2;
       c = mix(pig, PAPER, smoothstep(.8, .88, band) * .8 * smoothstep(.12, .3, lum));        // highlights left as bare paper (not on black parts)
       c = mix(c, INK, (1. - smoothstep(.22, .32, band)) * .92);                               // shadows laid in with ink

@@ -520,38 +520,43 @@ function buildAvatar(m, parent, at = [0, 0, 0], rotY = 0) {
   for (let i = 0; i < 5; i++) m.mesh(new THREE.SphereGeometry(0.008, 8, 6), button, J.spine, [-0.089, 0.06 + i * 0.1, 0.146]);     // buttons
   J.neck = m.group('av_neck', J.spine, [0, 0.56, 0]);
   m.mesh(new THREE.CylinderGeometry(0.058, 0.066, 0.12, 14), skin, J.neck, [0, 0.03, 0]);
-  // The head follows the hero portrait: no glasses, thick black hair swept up and back off the forehead,
-  // heavy straight brows, dark-brown eyes, and a dense short beard running into the moustache.
+  // The head: short black hair kept close to the scalp with a low sweep up off the forehead, heavy straight
+  // brows, dark-brown eyes, a short trimmed beard along the jaw joined to a neat moustache, and the black
+  // smart glasses he always wears (thick arms, a small camera light at each corner).
   const hd = (J.head = m.group('av_head', J.neck, [0, 0.08, 0]));
   m.mesh(new THREE.SphereGeometry(0.24, 26, 20), skin, hd, [0, 0.22, 0], null, [0.93, 1.04, 0.95]);
   m.mesh(new THREE.SphereGeometry(0.036, 12, 10), skin, hd, [0, 0.178, 0.23], null, [1.1, 1.2, 1]);                           // nose
-  // beard: up the cheeks to the sideburns, round the jaw and chin, under the chin onto the neck
-  m.mesh(new THREE.SphereGeometry(0.251, 26, 14, Math.PI * 0.08, Math.PI * 0.84, Math.PI * 0.55, Math.PI * 0.45), beard, hd, [0, 0.219, 0.004], [0.24, 0, 0], [0.93, 1.04, 0.955]);
-  m.mesh(new THREE.SphereGeometry(0.13, 18, 12), beard, hd, [0, 0.058, 0.062], null, [1.15, 0.82, 1]);
-  m.mesh(new THREE.CylinderGeometry(0.064, 0.07, 0.05, 14), beard, J.neck, [0, 0.062, 0.006]);
-  m.mesh(capsule(0.024, 0.105), beard, hd, [0, 0.14, 0.224], [0, 0, Math.PI / 2]);                                            // moustache
-  for (const sx of [-1, 1]) m.mesh(capsule(0.02, 0.04), beard, hd, [sx * 0.068, 0.112, 0.2], [0, 0, sx * 0.25]);              // …down to the beard
-  m.mesh(capsule(0.011, 0.04), flat(0xa7604f, { roughness: 0.5 }), hd, [0, 0.108, 0.232], [0, 0, Math.PI / 2]);               // lips
-  m.mesh(new THREE.SphereGeometry(0.022, 10, 8), beard, hd, [0, 0.083, 0.205]);                                               // soul patch
-  // hair: a full cap, fuller over the ears, and long locks combed up and back from the hairline
-  m.mesh(new THREE.SphereGeometry(0.256, 26, 14, 0, TAU, 0, Math.PI * 0.54), hair, hd, [0, 0.236, -0.02], [-0.3, 0, 0], [0.97, 1.04, 1.02]);
+  // beard: a short band along the jaw and a small chin, well below the cheekbones
+  m.mesh(new THREE.SphereGeometry(0.2455, 26, 10, Math.PI * 0.12, Math.PI * 0.76, Math.PI * 0.67, Math.PI * 0.33), beard, hd, [0, 0.219, 0.004], [0.2, 0, 0], [0.93, 1.04, 0.955]);
+  m.mesh(new THREE.SphereGeometry(0.098, 18, 12), beard, hd, [0, 0.05, 0.075], null, [1.1, 0.68, 1]);
+  m.mesh(capsule(0.015, 0.085), beard, hd, [0, 0.141, 0.227], [0, 0, Math.PI / 2]);                                           // moustache
+  for (const sx of [-1, 1]) m.mesh(capsule(0.013, 0.03), beard, hd, [sx * 0.062, 0.115, 0.207], [0, 0, sx * 0.25]);           // …down to the beard
+  m.mesh(capsule(0.011, 0.04), flat(0xa7604f, { roughness: 0.5 }), hd, [0, 0.11, 0.232], [0, 0, Math.PI / 2]);                // lips
+  m.mesh(new THREE.SphereGeometry(0.014, 10, 8), beard, hd, [0, 0.088, 0.214]);                                               // soul patch
+  // hair: a thin cap and short locks, about half the height they used to stand
+  m.mesh(new THREE.SphereGeometry(0.2435, 26, 14, 0, TAU, 0, Math.PI * 0.47), hair, hd, [0, 0.226, -0.016], [-0.3, 0, 0], [0.96, 1.03, 1.0]);
   const lock = new THREE.SphereGeometry(1, 14, 10);
   const locks = [                                                             // x, y, z, length, thickness, sweep
-    [-0.15, 0.415, 0.06, 0.2, 0.062, -0.25], [-0.09, 0.455, 0.075, 0.22, 0.07, -0.12], [-0.03, 0.478, 0.085, 0.24, 0.074, 0.02],
-    [0.035, 0.482, 0.08, 0.24, 0.074, 0.14], [0.1, 0.46, 0.07, 0.22, 0.07, 0.26], [0.158, 0.42, 0.055, 0.2, 0.06, 0.4],
-    [-0.06, 0.46, -0.07, 0.2, 0.08, -0.08], [0.06, 0.462, -0.07, 0.2, 0.08, 0.1], [0, 0.47, 0.005, 0.22, 0.082, 0.04],
+    [-0.14, 0.4, 0.085, 0.1, 0.032, -0.25], [-0.085, 0.432, 0.105, 0.115, 0.036, -0.12], [-0.03, 0.448, 0.115, 0.125, 0.038, 0.02],
+    [0.03, 0.45, 0.112, 0.125, 0.038, 0.14], [0.09, 0.436, 0.1, 0.115, 0.036, 0.26], [0.145, 0.404, 0.08, 0.1, 0.031, 0.4],
+    [-0.055, 0.458, 0.0, 0.11, 0.04, -0.08], [0.055, 0.459, 0.0, 0.11, 0.04, 0.1],
   ];
-  for (const [x, y, z, len, th, sweep] of locks) m.mesh(lock, hair, hd, [x, y, z], [-0.42, sweep, sweep * 0.5], [th, th * 0.8, len]);
+  for (const [x, y, z, len, th, sweep] of locks) m.mesh(lock, hair, hd, [x, y, z], [-0.34, sweep, sweep * 0.5], [th, th * 0.8, len]);
+  const rim = rrect(0.15, 0.105, 0.028); rim.holes.push(rrect(0.118, 0.074, 0.016));
   for (const sx of [-1, 1]) {
-    m.mesh(new THREE.SphereGeometry(0.1, 14, 10), hair, hd, [sx * 0.19, 0.33, -0.02], null, [0.62, 1.05, 1.5]);               // side hair
+    m.mesh(new THREE.SphereGeometry(0.06, 14, 10), hair, hd, [sx * 0.2, 0.335, -0.02], null, [0.5, 1, 1.5]);                  // short sides
     m.mesh(new THREE.SphereGeometry(0.043, 14, 10), skin, hd, [sx * 0.222, 0.215, 0.0], null, [0.5, 1, 0.8]);                 // ears
-    m.mesh(new THREE.BoxGeometry(0.03, 0.16, 0.08), beard, hd, [sx * 0.208, 0.19, 0.075]);                                    // sideburns
-    m.mesh(new THREE.BoxGeometry(0.115, 0.034, 0.034), hair, hd, [sx * 0.09, 0.297, 0.2], [0, 0, sx * -0.04]);                // heavy brows, set low
+    m.mesh(new THREE.BoxGeometry(0.02, 0.085, 0.05), beard, hd, [sx * 0.213, 0.2, 0.07]);                                     // short sideburns
+    m.mesh(new THREE.BoxGeometry(0.11, 0.03, 0.03), hair, hd, [sx * 0.09, 0.303, 0.2], [0, 0, sx * -0.04]);                   // heavy brows
     m.mesh(new THREE.SphereGeometry(0.035, 16, 12), white, hd, [sx * 0.09, 0.247, 0.193]);
     m.mesh(new THREE.SphereGeometry(0.0235, 14, 10), flat(0x351c10, { roughness: 0.25 }), hd, [sx * 0.09, 0.246, 0.211]);       // dark-brown iris
     m.mesh(new THREE.SphereGeometry(0.012, 10, 8), flat(0x080606, { roughness: 0.2 }), hd, [sx * 0.09, 0.246, 0.226]);
-    m.mesh(new THREE.SphereGeometry(0.04, 12, 8, 0, TAU, 0, Math.PI * 0.42), skin, hd, [sx * 0.09, 0.249, 0.192], [0.5, 0, 0]); // upper lid
+    // smart glasses
+    m.mesh(extrude(rim, 0.02, 0), frame, hd, [sx * 0.092, 0.247, 0.242]);
+    m.mesh(new THREE.BoxGeometry(0.02, 0.03, 0.25), frame, hd, [sx * 0.178, 0.262, 0.122], [0, sx * 0.1, 0]);                 // thick arms: battery and speakers
+    m.mesh(new THREE.SphereGeometry(0.009, 10, 8), glow(C.mint, 1.6), hd, [sx * 0.158, 0.289, 0.254]);                        // camera light
   }
+  m.mesh(new THREE.BoxGeometry(0.046, 0.02, 0.018), frame, hd, [0, 0.263, 0.244]);                                            // bridge
   for (const [S, sx] of [['L', -1], ['R', 1]]) {
     const sh = (J[`sh${S}`] = m.group(`av_sh${S}`, J.spine, [sx * 0.245, 0.47, 0]));
     m.mesh(new THREE.SphereGeometry(0.08, 12, 10), denim, sh);
