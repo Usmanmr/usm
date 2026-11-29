@@ -113,7 +113,7 @@ const FRAG = /* glsl */ `
 precision highp float;
 uniform sampler2D uMask, uAtlas;
 uniform vec2 uCenter, uLean;
-uniform float uSize, uTime, uDpr, uSplit, uSeed, uShow, uHover, uGlitch;
+uniform float uSize, uTime, uDpr, uSplit, uSeed, uShow, uHover, uGlitch, uMipSoft;
 const vec3 INK = vec3(.066, .07, .086), PAPER = vec3(.953, .929, .882);
 
 float hash21(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
@@ -130,7 +130,9 @@ vec3 mark(vec2 q) {
   q /= 1. + dot(q, uLean) * .16;
   vec2 uv = q * .5 + .5;
   float inb = step(0., uv.x) * step(uv.x, 1.) * step(0., uv.y) * step(uv.y, 1.);
-  return texture2D(uMask, uv).rgb * inb;
+  vec3 m = texture2D(uMask, uv).rgb;
+  if (uMipSoft > .5) m.b = texture2D(uMask, uv, 3.2).r;         // animated masks carry no pre-blurred channel
+  return m * inb;
 }
 
 // ── painted half: pigment carried on a slow flow, ink line work, strokes combed off to the left
@@ -216,7 +218,7 @@ export class DuoIconView {
     this.uniforms = {
       uMask: { value: makeMask(name) }, uAtlas: { value: ATLAS }, uCenter: { value: new THREE.Vector2() }, uLean: { value: new THREE.Vector2() },
       uSize: { value: 100 }, uTime: { value: 0 }, uDpr: { value: 1 }, uSplit: { value: 0 }, uSeed: { value: Math.random() * 20 },
-      uShow: { value: 0 }, uHover: { value: 0 }, uGlitch: { value: 0 },
+      uShow: { value: 0 }, uHover: { value: 0 }, uGlitch: { value: 0 }, uMipSoft: { value: 0 },
     };
     this.scene = new THREE.Scene(); this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({

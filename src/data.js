@@ -10,22 +10,22 @@ export const stats = [
 
 export const roles = [
   {
-    model: 'avatar-strategy', accent: 'saffron', kicker: 'Direction', title: 'CTO & technology strategy',
+    figure: 'strategy', accent: 'saffron', kicker: 'Direction', title: 'CTO & technology strategy',
     body: 'Roadmaps, architecture and build-or-buy calls that owners and investors can actually follow. I set the direction, then stay close enough to the code to keep it honest.',
     points: ['Technology strategy & roadmaps', 'Multi-tenant architecture, RBAC, security', 'Working directly with owners & investors'],
   },
   {
-    model: 'avatar-delivery', accent: 'vermilion', kicker: 'Delivery', title: 'IT project management',
+    figure: 'delivery', accent: 'vermilion', kicker: 'Delivery', title: 'IT project management',
     body: 'Agile delivery with remote teams across the USA, UK, UAE, KSA and Pakistan. Scope, sprints, QA and release dates, from first concept to production.',
     points: ['Led a 12-person digital team', '1,000+ client assets through one pipeline', 'Idea to launch in weeks, not quarters'],
   },
   {
-    model: 'avatar-automation', accent: 'mint', kicker: 'Core strength', title: 'AI automation & workflows',
+    figure: 'automation', accent: 'mint', kicker: 'Core strength', title: 'AI automation & workflows',
     body: 'I replace paper registers, WhatsApp threads and ageing apps with custom systems, built AI-first with Claude Code, Cursor, the Gemini API and n8n.',
     points: ['LLM integration & AI agents', 'Business process automation', 'Legacy-to-modern migration'],
   },
   {
-    model: 'avatar-design', accent: 'magenta', kicker: 'Craft', title: 'Product design & UX',
+    figure: 'design', accent: 'magenta', kicker: 'Craft', title: 'Product design & UX',
     body: 'A Master’s in Multimedia Arts and fifteen years of brand, UI, motion and 3D. It is why the software I ship is usable on day one, without a manual.',
     points: ['Design systems & WCAG accessibility', 'Rapid prototyping in Stitch & Figma', 'Motion, video & 3D visualisation'],
   },

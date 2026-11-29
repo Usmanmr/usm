@@ -11,8 +11,9 @@ import * as THREE from 'three';
 import Lenis from 'lenis';
 import { Stage } from './gl/stage.js';
 import { HeroView } from './gl/hero.js';
-import { IconView, loadModel } from './gl/icons.js';
+import { loadModel } from './gl/icons.js';
 import { DuoIconView } from './gl/duoIcon.js';
+import { DuoFigureView } from './gl/duoFigure.js';
 import { TransformView, BackdropView } from './gl/transform.js';
 import { SkillOrbitView, SKILL_GLYPHS } from './gl/skills.js';
 import * as data from './data.js';
@@ -54,7 +55,7 @@ function renderContent() {
 
   $('#rolesGrid').innerHTML = data.roles.map((r, i) => html`
     <article class="card role" data-accent="${r.accent}" data-hover data-reveal style="--d:${(i % 2) * 0.1}s">
-      <div class="role__stage"><div class="icon3d" data-model="${r.model}" data-still data-figure data-tilt="0.05" data-zoom="1.5" data-rise="0.4"></div></div>
+      <div class="role__stage"><div class="icon3d" data-figure="${r.figure}"></div></div>
       <div class="role__copy">
         <span class="kicker">${r.kicker}</span>
         <h3>${r.title}</h3>
@@ -338,21 +339,18 @@ async function boot() {
       t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; return t;
     };
     const iconEls = $$('.icon3d');
-    const names = [...new Set(iconEls.filter((e) => 'figure' in e.dataset).map((e) => e.dataset.model))];   // only the avatar scenes are 3D models now
     const [photo, mask, landmarks, birdGltf] = await Promise.all([
       track(tex('img/portrait.jpg')), track(tex('img/mask.png')),
       track(fetch(`${BASE}img/landmarks.json`).then((r) => r.json())), track(loadModel('bird')),
       track(document.fonts.load('800 48px "JetBrains Mono Variable"')), track(document.fonts.load('800 48px "Bricolage Grotesque Variable"')),
-      ...names.map((n) => track(loadModel(n))),
     ]);
 
     stage.add(new BackdropView($('#backdrop')));
     hero = stage.add(new HeroView($('#hero'), { photo, mask, maskImage: mask.image, landmarks, birdGltf }));
     transformView = stage.add(new TransformView($('#transformStage'), stage.env));
     skillView = stage.add(new SkillOrbitView($('#skillStage'), data.skillRings));
-    for (const el of iconEls) {
-      stage.add('figure' in el.dataset ? new IconView(el, await loadModel(el.dataset.model), stage.env) : new DuoIconView(el, el.dataset.model));
-    }
+    // every icon is 2D now: a drawn mark, or for the role cards an animated figure
+    for (const el of iconEls) stage.add(el.dataset.figure ? new DuoFigureView(el, el.dataset.figure) : new DuoIconView(el, el.dataset.model));
 
     lenis.on('scroll', ({ scroll, velocity }) => { stage.scroll.y = scroll; stage.scroll.v = velocity * 60; });
     stage.beforeFrame = () => { stage.scroll.v *= 0.9; for (const h of hooks) h(); };
