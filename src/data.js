@@ -83,7 +83,7 @@ export const projects = [
     tags: ['Order tracking', 'Delivery', 'Online payment'],
   },
   {
-    code: 'MAM', model: 'calendar', accent: 'teal', status: '', full: 'MaxAppointmentManager',
+    code: 'MAM', model: 'calendar', accent: 'teal', status: 'In development', full: 'MaxAppointmentManager',
     body: 'Appointment scheduling for doctors to keep track of their day and their patients.',
     tags: ['Appointments', 'Doctors', 'Patients'],
   },
