@@ -225,7 +225,7 @@ main, .footer, .ticker { position: relative; z-index: 1; }
 
 .roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .role { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 30px); align-items: center; padding: clamp(14px, 1.6vw, 24px); }
-.role__stage { position: relative; border-radius: 18px; background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+.role__stage { position: relative; border-radius: 18px; overflow: hidden; }
 .role__stage .icon3d { width: 100%; aspect-ratio: 1 / 1.04; }
 .role__copy { display: flex; flex-direction: column; gap: 12px; padding: 8px 8px 8px 0; }
 .role h3 { font-family: var(--display); font-weight: 600; font-size: clamp(21px, 1.9vw, 29px); line-height: 1.1; letter-spacing: -0.03em; }

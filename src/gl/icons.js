@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MeshSurfaceSampler } from 'three/examples/jsm/math/MeshSurfaceSampler.js';
+import { makeGlyphAtlas } from './codeGrid.js';
+import { DUO_VERT, DUO_FRAG } from './duoMaterial.js';
 
 const loader = new GLTFLoader();
 const cache = new Map();
@@ -9,87 +10,62 @@ export function loadModel(name) {
   return cache.get(name);
 }
 
-// Turns a model into particles. Every mesh is replaced by points scattered over its surface, coloured
-// from its material and parented to it, so the points ride the same joints and baked animation as the
-// mesh did. Returns the uniforms that drive them.
-function particleize(model) {
-  const uniforms = { uTime: { value: 0 }, uPx: { value: 600 }, uAppear: { value: 0 } };
-  const material = new THREE.ShaderMaterial({
-    uniforms, toneMapped: false,
-    vertexShader: /* glsl */ `
-      attribute vec3 color; attribute vec4 aSeed; attribute float aGlow;      // aSeed.w = diameter in model units
-      uniform float uTime, uPx, uAppear; varying vec3 vCol; varying float vShow;
-      void main() {
-        vec3 n = normal, p = position; float t = uTime;
-        vec4 mv0 = modelViewMatrix * vec4(p, 1.);
-        // a band of light climbs the scene every few seconds; particles lift off the surface as it passes
-        float wave = exp(-pow((mv0.y - (mod(t * .42 + .5, 3.4) - 1.7)) / .13, 2.));
-        p += n * (.003 * sin(t * 1.7 + aSeed.x * 40.) + .009 * wave);
-        // one particle in twenty is loose: it peels away along the surface normal, drifts up and returns
-        float loose = step(.955, aSeed.y), life = fract(t * (.1 + aSeed.z * .09) + aSeed.x);
-        p += loose * (n * (.012 + .075 * life) + vec3(sin(t * .8 + aSeed.x * 20.) * .02, .07 * life, 0.) * life);
-        // arriving: the figure condenses out of a loose cloud
-        float k = clamp(uAppear * 1.7 - aSeed.x * .7, 0., 1.); k = k * k * (3. - 2. * k);
-        p = mix(p + (aSeed.xyz - .5) * 1.1 + n * .35, p, k);
-        vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
-        float sc = length(modelViewMatrix[0].xyz);                             // follows the mesh's own animated scale
-        float px = aSeed.w * sc * uPx / -mv.z * (1. - loose * life * .7) * (.55 + .45 * k) * (1. + .5 * wave);
-        gl_PointSize = px; vShow = step(.7, px);
-        vec3 N = normalize(normalMatrix * n), V = normalize(-mv.xyz);
-        float diff = max(dot(N, normalize(vec3(.35, .7, .6))), 0.), rim = pow(1. - max(dot(N, V), 0.), 2.6);
-        float tw = .86 + .14 * sin(t * (2. + aSeed.z * 3.) + aSeed.x * 50.);
-        vec3 c = color * (.6 + .6 * diff) * tw + vec3(.018, .02, .03) + rim * vec3(.07, .11, .2);
-        c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, 1.18);                    // keep the clothes their own colour
-        c += (color * .4 + .06) * wave;
-        vCol = mix(c, color * 1.3 * tw, aGlow);
-      }`,
-    fragmentShader: /* glsl */ `
-      varying vec3 vCol; varying float vShow;
-      void main() {
-        float d = length(gl_PointCoord - .5);
-        if (d > .5 || vShow < .5) discard;
-        gl_FragColor = vec4(vCol * (1. - .4 * smoothstep(.15, .5, d)), 1.);
-        #include <colorspace_fragment>
-      }`,
-  });
-  model.updateWorldMatrix(true, true);
-  const meshes = []; model.traverse((o) => { if (o.isMesh) meshes.push(o); });
-  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), pos = new THREE.Vector3(), nrm = new THREE.Vector3(), col = new THREE.Color();
-  for (const mesh of meshes) {
-    const m = mesh.material;
-    if (m.transparent && m.opacity < 0.5) continue;                            // the contact shadow stays a soft disc
-    let head = false, body = false;
-    for (let q = mesh.parent; q; q = q.parent) { if (q.name === 'av_head') head = true; if (q.name?.startsWith('av_')) body = true; }
-    // surface area as it sits in the scene decides how many particles the mesh gets
-    const g = mesh.geometry, P = g.attributes.position, I = g.index; let area = 0;
-    for (let i = 0, n = I ? I.count : P.count; i < n; i += 3) {
-      a.fromBufferAttribute(P, I ? I.getX(i) : i).applyMatrix4(mesh.matrixWorld);
-      b.fromBufferAttribute(P, I ? I.getX(i + 1) : i + 1).applyMatrix4(mesh.matrixWorld);
-      c.fromBufferAttribute(P, I ? I.getX(i + 2) : i + 2).applyMatrix4(mesh.matrixWorld);
-      area += b.sub(a).cross(c.sub(a)).length() / 2;
-    }
-    const density = head ? 24000 : body ? 9500 : 5200, size = head ? 0.0118 : body ? 0.0185 : 0.019;
-    const count = Math.max(head ? 70 : 30, Math.min(9000, Math.round(area * density)));
-    const sampler = new MeshSurfaceSampler(mesh).build();
-    const p3 = new Float32Array(count * 3), n3 = new Float32Array(count * 3), c3 = new Float32Array(count * 3), s4 = new Float32Array(count * 4), gl = new Float32Array(count);
+// Re-skins a character scene in the site's two voices: every part keeps its own colour but is
+// painted on the left of a seam and typed in code on the right. The seam runs through the figure's
+// head and follows it as it moves; the meshes keep their rig and baked animation untouched.
+let ATLAS = null;
+function duoFigure(model, scene) {
+  ATLAS ??= makeGlyphAtlas();
+  const shared = { uCenterX: { value: 0 }, uTime: { value: 0 }, uDpr: { value: 1 }, uAtlas: { value: ATLAS }, uRect: { value: new THREE.Vector4() }, uShow: { value: 0 } };
+  const cache = new Map();
+  model.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    if (m.transparent && m.opacity < 0.5) return;                              // the contact shadow stays a soft disc
     const glow = m.emissive && m.emissiveIntensity > 0 && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.05 ? 1 : 0;
-    for (let i = 0; i < count; i++) {
-      sampler.sample(pos, nrm);
-      p3.set([pos.x, pos.y, pos.z], i * 3); n3.set([nrm.x, nrm.y, nrm.z], i * 3);
-      col.copy(m.color); if (glow) col.lerp(m.emissive, 0.5);
-      const v = 0.9 + Math.random() * 0.2; c3.set([col.r * v, col.g * v, col.b * v], i * 3);
-      s4.set([Math.random(), Math.random(), Math.random(), size * (0.75 + Math.random() * 0.5)], i * 4); gl[i] = glow;
+    const key = `${m.color.getHexString()}-${glow}-${m.side}`;
+    if (!cache.has(key)) {
+      const color = m.color.clone(); if (glow) color.lerp(m.emissive, 0.5);
+      cache.set(key, new THREE.ShaderMaterial({
+        uniforms: { ...shared, uColor: { value: color.convertLinearToSRGB() }, uSeed: { value: cache.size * 1.7 }, uPatch: { value: 0.2 }, uGlow: { value: glow } },
+        vertexShader: DUO_VERT, fragmentShader: DUO_FRAG, side: m.side, toneMapped: false,
+      }));
     }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(p3, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(n3, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(c3, 3)); geo.setAttribute('aSeed', new THREE.BufferAttribute(s4, 4));
-    geo.setAttribute('aGlow', new THREE.BufferAttribute(gl, 1));
-    const pts = new THREE.Points(geo, material); pts.frustumCulled = false; mesh.add(pts);
-    mesh.material = HIDDEN;                                                     // the mesh still carries the animation; only its points draw
-  }
-  return uniforms;
+    o.material = cache.get(key);
+  });
+  // Behind the figure, the stage itself is split the same way as the hero: a sheet of paper
+  // left of the seam (so ink and pigment read), a dim screen of code to the right of it.
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: shared, transparent: true, depthWrite: false, toneMapped: false,
+    vertexShader: /* glsl */ `void main() { gl_Position = vec4(position.xy, 0.9999, 1.); }`,
+    fragmentShader: /* glsl */ `
+      uniform vec4 uRect; uniform float uCenterX, uTime, uDpr, uShow; uniform sampler2D uAtlas;
+      const vec3 PAPER = vec3(.953, .929, .882), NIGHT = vec3(.03, .037, .05);
+      float hash21(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+      float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x), mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y); }
+      void main() {
+        vec2 fc = gl_FragCoord.xy / uDpr, half_ = uRect.zw * .5, q = abs(gl_FragCoord.xy - uRect.xy - half_) - half_ + 18. * uDpr;
+        float box = length(max(q, 0.)) - 18. * uDpr, a = smoothstep(1., -1., box / uDpr);               // rounded corners, to match the card
+        vec3 c;
+        if (gl_FragCoord.x < uCenterX) {
+          c = PAPER - .03 * hash21(floor(fc * 1.6)) - .035 * vnoise(fc * .012);
+          float row = vnoise(vec2(fc.y * .11, 3.)), reach = (uCenterX - gl_FragCoord.x) / uRect.z;     // dry strokes of pigment near the seam
+          float stroke = step(.74, vnoise(vec2(fc.y * .5, 9.))) * smoothstep(.1 + .5 * row, .02, reach) * step(.62, row + .25 * vnoise(vec2(fc.x * .3, fc.y * 2.)));
+          c = mix(c, row < .5 ? vec3(1., .7, .18) : row < .7 ? vec3(.1, .76, .68) : vec3(1., .35, .2), stroke * .5);
+        } else {
+          vec2 cs = vec2(4.6, 7.8), cell = floor(fc / cs), f = fract(fc / cs);
+          float clock = uTime * .5 + hash21(cell) * 9., idx = 1. + floor(hash21(cell * 1.7 + floor(clock)) * 93.);
+          vec2 auv = (vec2(mod(idx, 16.), floor(idx / 16.)) + clamp(f, .04, .96)) / vec2(16., 6.);
+          c = NIGHT + vec3(.25, .8, .6) * texture2D(uAtlas, vec2(auv.x, 1. - auv.y)).r * (.06 + .1 * (1. - smoothstep(0., .25, fract(clock))));
+          c *= .93 + .07 * sin(fc.y * 2.2);
+        }
+        gl_FragColor = vec4(c, a * uShow);
+      }`,
+  }));
+  sheet.frustumCulled = false; scene.add(sheet);
+  return { shared, anchor: model.getObjectByName('av_head') ?? model, v: new THREE.Vector3() };
 }
-const HIDDEN = new THREE.MeshBasicMaterial({ visible: false });
 
 // An animated GLB living inside a DOM placeholder. It plays its baked clip, leans
 // toward the cursor, speeds up on hover, spins with scroll and when clicked.
@@ -109,7 +85,8 @@ export class IconView {
     this.pivot = new THREE.Group(); this.pivot.add(this.fit); this.scene.add(this.pivot);
     this.mixer = new THREE.AnimationMixer(model);
     if (gltf.animations[0]) this.mixer.clipAction(gltf.animations[0]).play();
-    if ('particles' in el.dataset) this.particles = particleize(model);
+    if ('figure' in el.dataset) this.duo = duoFigure(model, this.scene);
+    this.rise = parseFloat(el.dataset.rise ?? '0');          // frames the scene higher: a medium shot instead of head to toe
 
     this.hover = 0; this.spin = 0; this.spinVel = 0; this.lean = new THREE.Vector2(); this.appear = 0;
     this.baseTilt = parseFloat(el.dataset.tilt ?? '0.12'); this.phase = Math.random() * 10;
@@ -122,7 +99,7 @@ export class IconView {
     const ptr = this.stage.pointer, h = this.hoverEl.getBoundingClientRect();
     const over = ptr.x >= h.left && ptr.x <= h.right && ptr.y >= h.top && ptr.y <= h.bottom;
     this.hover += ((over ? 1 : 0) - this.hover) * Math.min(1, dt * 7);
-    this.appear += (1 - this.appear) * Math.min(1, dt * (this.particles ? 1.1 : 3));
+    this.appear += (1 - this.appear) * Math.min(1, dt * 3);
     this.mixer.update(dt * (this.still ? 1 : 1 + this.hover * 1.8));
 
     const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
@@ -132,16 +109,13 @@ export class IconView {
     this.spinVel *= Math.exp(-dt * 2.6); this.spin += this.spinVel * dt;
 
     if (this.still) {
-      this.pivot.rotation.set(this.baseTilt + this.lean.y * 0.12, -0.12 + this.lean.x * 0.42, 0);
+      this.pivot.rotation.set(this.baseTilt + this.lean.y * 0.1, -0.36 + this.lean.x * 0.3, 0);   // turned so the figure's face is toward us
+      this.pivot.position.y = -this.rise;
     } else {
       this.pivot.rotation.set(this.baseTilt + this.lean.y * 0.4, this.spin + this.lean.x * 0.6 + Math.sin(t * 0.5 + this.phase) * 0.1, 0);
       this.pivot.position.y = Math.sin(t * 1.1 + this.phase) * 0.035;
     }
-    const e = this.particles ? 1 : 1 - (1 - this.appear) ** 3;
-    if (this.particles) {
-      this.particles.uTime.value = t; this.particles.uAppear.value = this.appear;
-      this.particles.uPx.value = (rect.height * this.stage.dpr) / (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)));
-    }
+    const e = 1 - (1 - this.appear) ** 3;
     this.pivot.scale.setScalar(e * (1 + this.hover * (this.still ? 0.03 : 0.1)));
 
     const aspect = rect.width / rect.height;
@@ -150,9 +124,19 @@ export class IconView {
       const fit = 1.1 / Math.sin(THREE.MathUtils.degToRad(this.camera.fov / 2));
       this.camera.position.set(0, 0, fit / Math.min(1, aspect) / this.zoom); this.camera.updateProjectionMatrix();
     }
+    if (this.duo) {                                                          // where the seam through the figure falls on screen
+      const d = this.duo, dpr = this.stage.dpr;
+      this.camera.updateMatrixWorld(); this.scene.updateMatrixWorld();
+      d.anchor.getWorldPosition(d.v).project(this.camera);
+      d.shared.uCenterX.value = (rect.left + (d.v.x * 0.5 + 0.5) * rect.width) * dpr;
+      // the camera drifts to keep the figure a little left of centre, so paper and code each get a fair share of the stage
+      this.pivot.position.x = THREE.MathUtils.clamp(this.pivot.position.x + (-0.14 - d.v.x) * Math.min(1, dt * 2.2), -0.7, 0.7);
+      d.shared.uTime.value = t; d.shared.uDpr.value = dpr; d.shared.uShow.value = Math.min(1, this.appear * 1.4);
+      d.shared.uRect.value.set(rect.left * dpr, (this.stage.height - rect.bottom) * dpr, rect.width * dpr, rect.height * dpr);
+    }
   }
 
-  onVisible(v) { if (v) this.appear = Math.min(this.appear, this.particles ? 0 : 0.2); }
+  onVisible(v) { if (v) this.appear = Math.min(this.appear, 0.2); }
 
   render(renderer, rect) {
     if (!this.stage.setRect(rect)) return;

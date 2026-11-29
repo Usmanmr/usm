@@ -54,7 +54,7 @@ function renderContent() {
 
   $('#rolesGrid').innerHTML = data.roles.map((r, i) => html`
     <article class="card role" data-accent="${r.accent}" data-hover data-reveal style="--d:${(i % 2) * 0.1}s">
-      <div class="role__stage"><div class="icon3d" data-model="${r.model}" data-still data-particles data-tilt="0.06" data-zoom="1.08"></div></div>
+      <div class="role__stage"><div class="icon3d" data-model="${r.model}" data-still data-figure data-tilt="0.05" data-zoom="1.5" data-rise="0.4"></div></div>
       <div class="role__copy">
         <span class="kicker">${r.kicker}</span>
         <h3>${r.title}</h3>
@@ -338,7 +338,7 @@ async function boot() {
       t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; return t;
     };
     const iconEls = $$('.icon3d');
-    const names = [...new Set(iconEls.filter((e) => 'particles' in e.dataset).map((e) => e.dataset.model))];   // only the avatar scenes are 3D models now
+    const names = [...new Set(iconEls.filter((e) => 'figure' in e.dataset).map((e) => e.dataset.model))];   // only the avatar scenes are 3D models now
     const [photo, mask, landmarks, birdGltf] = await Promise.all([
       track(tex('img/portrait.jpg')), track(tex('img/mask.png')),
       track(fetch(`${BASE}img/landmarks.json`).then((r) => r.json())), track(loadModel('bird')),
@@ -351,7 +351,7 @@ async function boot() {
     transformView = stage.add(new TransformView($('#transformStage'), stage.env));
     skillView = stage.add(new SkillOrbitView($('#skillStage'), data.skillRings));
     for (const el of iconEls) {
-      stage.add('particles' in el.dataset ? new IconView(el, await loadModel(el.dataset.model), stage.env) : new DuoIconView(el, el.dataset.model));
+      stage.add('figure' in el.dataset ? new IconView(el, await loadModel(el.dataset.model), stage.env) : new DuoIconView(el, el.dataset.model));
     }
 
     lenis.on('scroll', ({ scroll, velocity }) => { stage.scroll.y = scroll; stage.scroll.v = velocity * 60; });
