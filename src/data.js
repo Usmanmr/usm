@@ -122,8 +122,8 @@ export const clients = [
   { name: 'E-Pro Bot', country: 'Canada', logo: 'eprobot.png', plate: 'paper' },
   { name: 'DNA-Micro · Connectivo', country: 'USA', logo: 'connectivo.png', plate: 'paper' },
   { name: 'Reminder Media', country: 'USA', logo: 'reminder.svg', plate: 'paper' },
-  { name: 'Star Corporation', country: 'UAE', logo: null, plate: 'paper' },
-  { name: 'PulseMedix', country: 'Medical billing', logo: null, plate: 'paper' },
+  { name: 'Star Corporation', country: 'UAE', logo: 'starcorp.png', plate: 'paper' },
+  { name: 'PulseMedix', country: 'Medical billing', logo: 'pulsemedix.png', plate: 'paper' },
 ];
 
 export const launches = [
