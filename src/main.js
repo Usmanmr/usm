@@ -17,6 +17,7 @@ import { DuoFigureView } from './gl/duoFigure.js';
 import { TransformView, BackdropView } from './gl/transform.js';
 import { SkillOrbitView, SKILL_GLYPHS } from './gl/skills.js';
 import * as data from './data.js';
+import { setupLogoLeak } from './leak.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -91,7 +92,7 @@ function renderContent() {
       <p class="job__body">${j.body}</p>
     </li>`).join('');
 
-  const initials = (n) => n.split(/[\s·-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const initials = (n) => n.split(/[\s·-]+|(?<=[a-z])(?=[A-Z])/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
   $('#clientsGrid').innerHTML = data.clients.map((c, i) => html`
     <li class="client" data-reveal style="--d:${(i % 7) * 0.05}s">
       <div class="client__plate client__plate--${c.plate}" data-tilt>
@@ -365,6 +366,7 @@ async function boot() {
   }
 
   setupTransform(transformView, hooks);
+  setupLogoLeak(hooks, reduced);
   setupReveal(); setupTilt(); setupNav(lenis); setupHeroText(hero); setupSkills(skillView); setupPunch();
   bar.style.width = '100%';
   setTimeout(() => { $('#loader').classList.add('is-done'); hero?.start(); setupTyping(); setupPaintWord(); }, 350);

@@ -107,6 +107,7 @@ export const experience = [
 
 // Clients. `logo` is a file in public/logos; `plate` is the tile colour the mark was drawn for
 // ('paper' for dark or coloured marks, 'night' for white ones). No logo → initials are shown instead.
+// `country` is the line under the name: a place, or the field when the place is not on record.
 export const clients = [
   { name: 'Etihad Airways', country: 'UAE', logo: 'etihad.svg', plate: 'paper' },
   { name: 'Emirates Airlines', country: 'UAE', logo: 'emirates.svg', plate: 'paper' },
@@ -116,12 +117,13 @@ export const clients = [
   { name: 'The New York Times', country: 'USA', logo: 'nyt.svg', plate: 'paper' },
   { name: 'Netwrix', country: 'USA', logo: 'netwrix.png', plate: 'paper' },
   { name: 'DAEWOO Express', country: 'Pakistan', logo: 'daewoo.png', plate: 'paper' },
-  { name: 'OVAL', country: 'USA', logo: 'oval.png', plate: 'night' },      // white mark
+  { name: 'OVAL', country: 'USA', logo: 'oval.png', plate: 'paper' },
   { name: 'American Drone Association', country: 'USA', logo: 'ada.png', plate: 'paper' },
   { name: 'E-Pro Bot', country: 'Canada', logo: 'eprobot.png', plate: 'paper' },
   { name: 'DNA-Micro · Connectivo', country: 'USA', logo: 'connectivo.png', plate: 'paper' },
   { name: 'Reminder Media', country: 'USA', logo: 'reminder.svg', plate: 'paper' },
   { name: 'Star Corporation', country: 'UAE', logo: null, plate: 'paper' },
+  { name: 'PulseMedix', country: 'Medical billing', logo: null, plate: 'paper' },
 ];
 
 export const launches = [
@@ -131,6 +133,7 @@ export const launches = [
   { name: 'American Drone Association', place: 'USA', body: 'Complete online presence, a member portal and automated social campaigns.', result: 'Site + portal' },
   { name: 'E-Pro Bot', place: 'Canada', body: '3D product models, launch material and outreach campaigns for a robotics company.', result: '3D + launch' },
   { name: 'Star Corporation', place: 'UAE', body: 'Brand and UX guidelines for the parent company and its three brands.', result: '4 brand systems' },
+  { name: 'PulseMedix', place: 'Medical billing', body: 'Created the online presence and brand identity, and launched the medical billing setup module.', result: 'Brand + billing module' },
 ];
 
 export const stack = [
