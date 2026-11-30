@@ -66,8 +66,11 @@ function renderContent() {
 
   // MWM → mWm: the house style for the Max apps, with the middle letter picked out in the card's colour
   const appCode = (c) => `${c[0].toLowerCase()}<b>${c[1].toUpperCase()}</b>${c[2].toLowerCase()}`;
+  // each app brings its own colour: pick the button text that reads on it, and lift the deep ones a little for small type
+  const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const appColors = ([main, deep]) => { const l = lum(main); return `--accent:${main}; --accent-deep:${deep}; --on-accent:${l > 0.2 ? '#07090c' : '#fff'}; --ink:${l > 0.2 ? main : `color-mix(in srgb, ${main} 68%, #fff)`}`; };
   $('#projects').innerHTML = data.projects.map((p, i) => html`
-    <article class="card project" data-accent="${p.accent}" data-hover data-tilt data-reveal style="--d:${((i + 1) % 2) * 0.1}s">
+    <article class="card project" data-hover data-tilt data-reveal style="${appColors(p.color)}; --d:${((i + 1) % 2) * 0.1}s">
       <div>
         ${p.status ? `<span class="project__status">${p.status}</span>` : ''}
         <h3 aria-label="${p.code}, ${p.full}">${appCode(p.code)}</h3>
@@ -77,8 +80,8 @@ function renderContent() {
       <p class="project__body">${p.body.replace(/\bm([A-Z])([a-z])\b/g, '<span class="mname">m$1$2</span>')}</p>
       <div class="chips">
         ${p.tags.map((t) => `<span class="chip">${t}</span>`).join('')}
-        ${p.link ? `<a class="chip chip--link" href="https://${p.link}" target="_blank" rel="noopener">${p.link} ↗</a>` : ''}
       </div>
+      <a class="project__cta" href="${p.url}" target="_blank" rel="noopener" aria-label="Visit the ${p.full} landing page">Visit ${appCode(p.code).replace(/<\/?b>/g, '')}<i aria-hidden="true">↗</i></a>
     </article>`).join('');
 
   $('#timeline').innerHTML = data.experience.map((j) => html`

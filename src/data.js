@@ -4,7 +4,7 @@ export const stats = [
   { value: 5, suffix: '', label: 'institutions moved off paper & WhatsApp' },
   { value: 40, suffix: '%', label: 'faster turnaround with AI workflows' },
   { value: 150, suffix: '+', label: 'websites shipped across UK, USA & UAE' },
-  { value: 100, prefix: '$', suffix: 'K', label: 'raised on Kickstarter for OVAL' },
+  { value: 100, prefix: '$', suffix: 'K', label: 'raised on Kickstarter for US Startup' },
   { value: 30, suffix: '%', label: 'fewer support tickets at Netwrix' },
 ];
 
@@ -41,49 +41,50 @@ export const before = ['Paper registers', 'WhatsApp groups', 'Excel sheets', 'Ph
 export const after = ['One live system', 'Role-based dashboards', 'Automatic routing & escalation', 'WhatsApp / SMS alerts', 'Daily reports, generated'];
 
 // The Max apps. `code` is shown as the card title in the house style (mWm, mCm, …).
+// `color` is the app's own [main, dark] pair and `url` its landing page: the card is lit in that colour and its button goes there.
 export const projects = [
   {
-    code: 'MWM', model: 'wrench', accent: 'saffron', status: 'Live', full: 'MaxWorkManager',
+    code: 'MWM', model: 'wrench', color: ['#2e63e6', '#142f8c'], url: 'https://mwm.xumax.site', status: 'Live', full: 'MaxWorkManager',
     body: 'Staff report maintenance problems by scanning a QR code, technicians fix them, and each job is closed with a photo as proof.',
-    tags: ['QR reporting', 'Technician jobs', 'Photo proof'], link: 'mwm.xumax.site',
+    tags: ['QR reporting', 'Technician jobs', 'Photo proof'],
   },
   {
-    code: 'MCM', model: 'cap', accent: 'cobalt', status: 'In development', full: 'MaxCampusManager',
+    code: 'MCM', model: 'cap', color: ['#4cc3ff', '#1784c7'], url: 'https://www.xumax.site/mcm/', status: 'In development', full: 'MaxCampusManager',
     body: 'Campus management for colleges and universities: student records and attendance.',
     tags: ['Student records', 'Attendance', 'Colleges & universities'],
   },
   {
-    code: 'MHM', model: 'hospital', accent: 'vermilion', status: 'In development', full: 'MaxHospitalManager',
+    code: 'MHM', model: 'hospital', color: ['#d42a3c', '#85101f'], url: 'https://www.xumax.site/mhm/', status: 'In development', full: 'MaxHospitalManager',
     body: 'Hospital management app, built around how hospital teams already work.',
     tags: ['Hospital teams', 'Built around the workflow'],
   },
   {
-    code: 'MVM', model: 'vehicle', accent: 'teal', status: 'Built', full: 'MaxVehicleManager',
+    code: 'MVM', model: 'vehicle', color: ['#62e3b1', '#13926a'], url: 'https://www.xumax.site/mvm/', status: 'Built', full: 'MaxVehicleManager',
     body: 'Company vehicles and staff pick-up and drop-off, logging where and when each person is picked up and dropped off. Can plug into mHm or mCm.',
     tags: ['Fleet', 'Pick-up & drop-off log', 'Plugs into mHm / mCm'],
   },
   {
-    code: 'MYT', model: 'vinyl', accent: 'magenta', status: 'App', full: 'MaxYoutify',
+    code: 'MYT', model: 'vinyl', color: ['#b9835a', '#6f4528'], url: 'https://myt.xumax.site', status: 'App', full: 'MaxYoutify',
     body: 'Gives a Spotify playlist a new look: nine styles from a vinyl turntable to a hologram, with matching YouTube videos. Installs like an app.',
     tags: ['Spotify playlists', 'Nine player styles', 'YouTube videos'],
   },
   {
-    code: 'MXP', model: 'pin', accent: 'mint', status: 'Coming to Android', full: 'MaxPerts',
+    code: 'MXP', model: 'pin', color: ['#1e9a52', '#0b5530'], url: 'https://www.xumax.site/mxp/', status: 'Coming to Android', full: 'MaxPerts',
     body: 'Hire nearby plumbers, electricians and AC technicians, Uber-style. Always free for the workers.',
     tags: ['Nearby trades', 'Uber-style hiring', 'Free for workers'],
   },
   {
-    code: 'MFT', model: 'tree', accent: 'saffron', status: 'In development', full: 'MaxFamilyTree',
+    code: 'MFT', model: 'tree', color: ['#ffc94f', '#d98a12'], url: 'https://www.xumax.site/mft/', status: 'In development', full: 'MaxFamilyTree',
     body: 'Sort and view your whole family tree on your phone or computer.',
     tags: ['Family tree', 'Phone & computer'],
   },
   {
-    code: 'MOM', model: 'order', accent: 'vermilion', status: 'Built', full: 'MaxOrderManager',
+    code: 'MOM', model: 'order', color: ['#ff5fc8', '#b8238f'], url: 'https://www.xumax.site/mom/', status: 'Built', full: 'MaxOrderManager',
     body: 'Order tracking, delivery management and online payment for small businesses that sell on social media and WhatsApp groups.',
     tags: ['Order tracking', 'Delivery', 'Online payment'],
   },
   {
-    code: 'MAM', model: 'calendar', accent: 'teal', status: 'In development', full: 'MaxAppointmentManager',
+    code: 'MAM', model: 'calendar', color: ['#2bb3a0', '#0c6e62'], url: 'https://www.xumax.site/mam/', status: 'In development', full: 'MaxAppointmentManager',
     body: 'Appointment scheduling for doctors to keep track of their day and their patients.',
     tags: ['Appointments', 'Doctors', 'Patients'],
   },
